@@ -14,12 +14,12 @@ const Employees = () => {
   const [editEmployee, setEditEmployee] = useState(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
 
-  // 🔥 Pagination state
+  // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const limit = 8;
 
-  // 🔥 Fetch employees
+  //  Fetch employees
   const fetchEmployees = useCallback(async () => {
     try {
       setLoading(true);
@@ -39,12 +39,12 @@ const Employees = () => {
     }
   }, [currentPage, selectedDept]);
 
-  // 🔥 API call on load & page change
+  // API call on load & page change
   useEffect(() => {
     fetchEmployees();
   }, [fetchEmployees]);
 
-  // 🔥 Reset page when filter/search changes
+  //  Reset page when filter/search changes
   useEffect(() => {
     setCurrentPage(1);
   }, [selectedDept, search]);
@@ -116,7 +116,7 @@ const Employees = () => {
             )}
           </div>
 
-          {/* 🔥 Pagination */}
+          {/*  Pagination */}
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
